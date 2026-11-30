@@ -1,0 +1,50 @@
+﻿# ==============================================================================
+# Git Ignore Configuration for Terraform & Cloud Projects
+# Prevents sensitive state files, variables, secrets, and caches from being committed
+# ==============================================================================
+
+# 1. Terraform State Files & Backups (Contains sensitive infrastructure data)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfstate.lock.info
+
+# 2. Crash Logs
+crash.log
+crash.*.log
+
+# 3. Terraform Working Directory & Provider Plugins
+.terraform/
+.terraform.tfstate.lock.info
+
+# 4. Sensitive Variable Definition Files (May contain passwords or tokens)
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# 5. Terraform Override Configurations
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# 6. Secrets & Environment Files
+.env
+.env.*
+*.pem
+*.key
+*.pub
+
+# 7. Temporary Office & Lock Files
+~$*
+.~lock.*
+
+# 8. IDE & OS Generated Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
