@@ -1,0 +1,22 @@
+name: Hello engineers
+on:
+  push:
+    branches: ["main"]
+  pull_request: 
+    branches: ["main"]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    env:
+      ENGINEER_NAME: ${{github.actor}}
+      TRIGGER_EVENT: ${{github.event_name}}
+steps:
+  - name: checkout repo code
+    uses: actions/checkout@v4
+        
+  - name: say hello to the engineers 
+    run: 
+      echo "Hello World "
+      echo "Hello engineer $ENGINEER_NAME  trigger event $TRIGGER_EVENT"
+
