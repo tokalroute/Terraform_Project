@@ -1,23 +1,36 @@
-name: Hello engineers
+name: shift and lift deployment
 
 on:
   push:
     branches: ["main"]
-  pull_request:
-    branches: ["main"]
+  workflow_dispatch:
+
+env:
+  ENGINEER_NAME: ${{ github.actor }}
+  TRIGGER_EVENT: ${{ github.event_name }}
 
 jobs:
-  say-hello:
+  lift-and-shift:
     runs-on: ubuntu-latest
-    env:
-      ENGINEER_NAME: ${{ github.actor }}
-      TRIGGER_EVENT: ${{ github.event_name }}
-
     steps:
       - name: checkout repo code
         uses: actions/checkout@v4
 
-      - name: say hello to the engineers
+      - name: pack the app without chgange in arch Lifiting
         run: |
-          echo "Hello World"
-          echo "Hello engineer $ENGINEER_NAME trigger event $TRIGGER_EVENT"
+          tar --exclude='.git' -czf "/tmp/$app"
+          ld -lh "/tmp/$app"
+          echo "lift completed"
+
+      - name: pack the app without chgange in arch Lifiting
+        run: |
+          mkdir -p "$Target_server"
+          cp "/tmp/$app" "$app"
+          echo "shift completed"
+
+      - name: start the app
+        run: |
+          tar -xzf "/tmp/$app" -C "$app"
+          rm -f "/tmp/$app"
+          ls -la "/tmp/$app"
+          echo "app is running "
